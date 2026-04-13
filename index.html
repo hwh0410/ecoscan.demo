@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>膜力青年｜掃碼減塑互動頁</title>
+  <style>
+    :root {
+      --bg1: #eefbf3;
+      --bg2: #dff7e7;
+      --primary: #1f8f5f;
+      --primary-dark: #116847;
+      --secondary: #2b6cb0;
+      --accent: #f4b740;
+      --text: #17352a;
+      --muted: #5c7468;
+      --card: rgba(255,255,255,0.78);
+      --white: #ffffff;
+      --shadow: 0 16px 40px rgba(17, 104, 71, 0.12);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+      min-height: 100%;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 48px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 999px;
+      filter: blur(18px);
+      opacity: 0.45;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    body::before {
+      width: 220px;
+      height: 220px;
+      background: rgba(31, 143, 95, 0.20);
+      top: -60px;
+      left: -40px;
+    }
+
+    body::after {
+      width: 260px;
+      height: 260px;
+      background: rgba(43, 108, 176, 0.15);
+      bottom: -80px;
+      right: -50px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 460px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      background: linear-gradient(145deg, rgba(255,255,255,0.92), rgba(255,255,255,0.72));
+      border: 1px solid rgba(255,255,255,0.75);
+      box-shadow: var(--shadow);
+      border-radius: 32px;
+      padding: 22px 18px 24px;
+      backdrop-filter: blur(12px);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: auto -20px -50px auto;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(244,183,64,0.20), rgba(244,183,64,0));
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #1f8f5f, #55c08d);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 22px;
+      box-shadow: 0 10px 20px rgba(31, 143, 95, 0.22);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .badge {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(31, 143, 95, 0.10);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .headline {
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .headline h1 {
+      margin: 8px 0 8px;
+      font-size: clamp(1.6rem, 4vw, 2rem);
+      line-height: 1.25;
+    }
+
+    .headline p {
+      margin: 0 auto;
+      font-size: 0.97rem;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 32ch;
+    }
+
+    .tree-stage-wrap {
+      margin: 22px auto 12px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      min-height: 250px;
+    }
+
+    .halo {
+      position: absolute;
+      bottom: 24px;
+      width: 180px;
+      height: 60px;
+      background: radial-gradient(circle, rgba(31,143,95,0.26), rgba(31,143,95,0));
+      border-radius: 999px;
+      filter: blur(10px);
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.45; }
+      50% { transform: scale(1.08); opacity: 0.72; }
+    }
+
+    .tree-stage {
+      width: 220px;
+      height: 220px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .soil {
+      position: absolute;
+      bottom: 28px;
+      width: 118px;
+      height: 26px;
+      background: linear-gradient(180deg, #856245, #62472f);
+      border-radius: 50%;
+      z-index: 1;
+      box-shadow: inset 0 4px 8px rgba(255,255,255,0.16);
+    }
+
+    .tree-svg {
+      width: 190px;
+      height: 190px;
+      overflow: visible;
+      z-index: 2;
+    }
+
+    .trunk {
+      transform-origin: center 150px;
+      animation: sway 4s ease-in-out infinite;
+    }
+
+    .leaf-group {
+      transform-origin: center 88px;
+      animation: leafPop 1.3s ease-out forwards, sway 4s ease-in-out 0.3s infinite;
+      opacity: 0;
+    }
+
+    .leaf-group.delay1 { animation-delay: 0.25s, 0.5s; }
+    .leaf-group.delay2 { animation-delay: 0.5s, 0.8s; }
+    .leaf-group.delay3 { animation-delay: 0.75s, 1.1s; }
+
+    @keyframes leafPop {
+      0% { opacity: 0; transform: scale(0.2) translateY(24px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-1.8deg); }
+      75% { transform: rotate(1.8deg); }
+    }
+
+    .spark {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.85);
+      box-shadow: 0 0 12px rgba(255,255,255,0.95);
+      animation: floatUp 3s ease-in-out infinite;
+    }
+
+    .spark.s1 { left: 44px; bottom: 96px; animation-delay: 0s; }
+    .spark.s2 { right: 40px; bottom: 118px; animation-delay: 1s; }
+    .spark.s3 { left: 92px; top: 42px; animation-delay: 1.8s; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.6); opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 0.8; }
+      100% { transform: translateY(-22px) scale(1.1); opacity: 0; }
+    }
+
+    .impact-card {
+      margin-top: 14px;
+      background: linear-gradient(145deg, rgba(31,143,95,0.10), rgba(255,255,255,0.72));
+      border: 1px solid rgba(31,143,95,0.12);
+      border-radius: 24px;
+      padding: 18px 16px;
+    }
+
+    .impact-card h2 {
+      margin: 0 0 8px;
+      text-align: center;
+      font-size: 1.2rem;
+    }
+
+    .impact-desc {
+      margin: 0 auto 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.65;
+      max-width: 28ch;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 14px 12px;
+      box-shadow: 0 10px 24px rgba(20, 80, 55, 0.07);
+      min-height: 100px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .stat-unit {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .cards {
+      margin-top: 16px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.82);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 16px;
+      border: 1px solid rgba(255,255,255,0.8);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .icon-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(31,143,95,0.10);
+      color: var(--primary-dark);
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .mini-text {
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 0.93rem;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 14px;
+      background: rgba(31,143,95,0.10);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2ec47b, #1f8f5f);
+      box-shadow: 0 6px 12px rgba(31,143,95,0.2);
+      transition: width 1.2s ease;
+    }
+
+    .progress-text {
+      font-weight: 800;
+      color: var(--primary-dark);
+      min-width: 62px;
+      text-align: right;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .small-badge {
+      background: rgba(43, 108, 176, 0.10);
+      color: var(--secondary);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    .cta-wrap {
+      margin-top: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .cta-btn {
+      appearance: none;
+      border: 0;
+      outline: none;
+      cursor: pointer;
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 18px;
+      font-size: 1rem;
+      font-weight: 800;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .cta-btn:active {
+      transform: scale(0.985);
+    }
+
+    .cta-primary {
+      color: white;
+      background: linear-gradient(135deg, #1f8f5f, #33b575);
+      box-shadow: 0 14px 28px rgba(31,143,95,0.22);
+    }
+
+    .cta-secondary {
+      color: var(--primary-dark);
+      background: rgba(31,143,95,0.10);
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.7;
+      padding: 0 10px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(24px);
+      background: rgba(23,53,42,0.92);
+      color: white;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.18);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      z-index: 20;
+      width: calc(100% - 32px);
+      max-width: 360px;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-top: 28px;
+      }
+
+      .app {
+        max-width: 520px;
+      }
+
+      .hero {
+        padding: 24px 22px 28px;
+      }
+
+      .stats-grid {
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="brand-icon">🌿</div>
+          <div>
+            <div class="brand-title">膜力青年 Eco Packaging</div>
+            <div class="brand-sub">防水防油生物塑膠互動體驗頁</div>
+          </div>
+        </div>
+        <div class="badge">ESG Demo</div>
+      </div>
+
+      <div class="headline">
+        <div class="badge" style="display:inline-block;background:rgba(244,183,64,0.16);color:#8a5a00;">感謝你完成一次減塑行動</div>
+        <h1>你剛剛的這一杯<br>已經幫地球多長出一片綠意</h1>
+        <p id="heroMessage">本次包材使用膜力青年的防水防油生物塑膠材料，讓一次消費也能變成一個可被看見的永續行動。</p>
+      </div>
+
+      <div class="tree-stage-wrap">
+        <div class="halo"></div>
+        <div class="tree-stage" aria-label="樹木成長動畫">
+          <div class="spark s1"></div>
+          <div class="spark s2"></div>
+          <div class="spark s3"></div>
+          <svg class="tree-svg" viewBox="0 0 200 200" role="img" aria-hidden="true">
+            <g class="trunk">
+              <path d="M97 150 C92 133, 93 118, 99 103 C101 97, 100 90, 97 82 C106 87, 112 97, 113 109 C114 120, 110 135, 106 150 Z" fill="#8a5b33"></path>
+              <path d="M100 107 C91 104, 83 96, 80 87" stroke="#8a5b33" stroke-width="6" stroke-linecap="round" fill="none"></path>
+              <path d="M101 118 C110 115, 121 108, 126 98" stroke="#8a5b33" stroke-width="6" stroke-linecap="round" fill="none"></path>
+            </g>
+            <g class="leaf-group delay1">
+              <circle cx="78" cy="79" r="20" fill="#4fc97e"></circle>
+              <circle cx="95" cy="65" r="26" fill="#3db86f"></circle>
+              <circle cx="117" cy="78" r="22" fill="#5ad28a"></circle>
+            </g>
+            <g class="leaf-group delay2">
+              <circle cx="67" cy="99" r="18" fill="#6ad993"></circle>
+              <circle cx="132" cy="98" r="18" fill="#49c97a"></circle>
+              <circle cx="98" cy="93" r="24" fill="#31aa63"></circle>
+            </g>
+            <g class="leaf-group delay3">
+              <ellipse cx="101" cy="52" rx="18" ry="15" fill="#75dd9c"></ellipse>
+            </g>
+          </svg>
+          <div class="soil"></div>
+        </div>
+      </div>
+
+      <div class="impact-card">
+        <h2 id="headlineResult">你已完成 1 次減塑參與</h2>
+        <p class="impact-desc" id="subResult">每一個包材都不只是使用後即丟棄的廢棄物，而是一個可以被追蹤、被量化的減碳行動。</p>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">本次減少塑膠</div>
+            <div class="stat-value"><span id="plasticValue">12</span></div>
+            <div class="stat-unit">g plastic</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">本次減少碳排</div>
+            <div class="stat-value"><span id="carbonValue">30</span></div>
+            <div class="stat-unit">g CO₂e</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">累積參與次數</div>
+            <div class="stat-value"><span id="scanValue">1</span></div>
+            <div class="stat-unit">scans</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">樹苗累積進度</div>
+            <div class="stat-value"><span id="treeProgressText">1%</span></div>
+            <div class="stat-unit">toward 1 tree</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cards">
+      <div class="card">
+        <div class="section-title">
+          <div class="icon-dot">🌱</div>
+          <div>你的個人永續足跡</div>
+        </div>
+        <div class="mini-text" id="personalText">
+          今天你選擇了一個更好的包裝方案。這個選擇，正在降低一次性塑膠進入環境的機會，也讓品牌的減塑承諾真正發生。
+        </div>
+        <div class="progress-row">
+          <div class="progress-track">
+            <div class="progress-fill" id="treeProgressBar"></div>
+          </div>
+          <div class="progress-text" id="treeProgressNumber">1%</div>
+        </div>
+        <div class="badge-row">
+          <div class="small-badge" id="badgeOne">減塑新手</div>
+          <div class="small-badge" id="badgeTwo">今日綠行動</div>
+          <div class="small-badge" id="badgeThree">膜力青年夥伴</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <div class="icon-dot">🤝</div>
+          <div>品牌 × 消費者 × 膜力青年</div>
+        </div>
+        <div class="mini-text" id="brandStory">
+          這不是一個單純的包裝材料，而是一個由食品品牌、消費者與膜力青年共同參與的 ESG 行動。你掃的這一次，會被轉換成可視化的減塑成果，並成為品牌永續故事的一部分。
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <div class="icon-dot">🌍</div>
+          <div>集體影響力儀表板</div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">總參與人次</div>
+            <div class="stat-value"><span id="globalUsers">128,542</span></div>
+            <div class="stat-unit">users</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">累計減塑量</div>
+            <div class="stat-value"><span id="globalPlastic">320</span></div>
+            <div class="stat-unit">tons</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">累計減碳量</div>
+            <div class="stat-value"><span id="globalCarbon">800</span></div>
+            <div class="stat-unit">tons CO₂e</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">等效樹木數</div>
+            <div class="stat-value"><span id="globalTrees">85,000</span></div>
+            <div class="stat-unit">trees</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <div class="icon-dot">📣</div>
+          <div>把這份行動分享出去</div>
+        </div>
+        <div class="mini-text">你可以把這個畫面分享給朋友，讓更多人知道，原來一杯咖啡、一個包材，也可以是一個很具體的永續起點。</div>
+        <div class="cta-wrap">
+          <button class="cta-btn cta-primary" id="shareBtn">分享我的減塑成果</button>
+          <button class="cta-btn cta-secondary" id="replayBtn">再看一次樹木成長動畫</button>
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+
+    const defaultData = {
+      brand: "膜力青年 Eco Packaging",
+      product: "咖啡杯",
+      plastic: 12,
+      carbon: 30,
+      scans: 1,
+      progress: 1,
+      users: 128542,
+      globalPlastic: 320,
+      globalCarbon: 800,
+      globalTrees: 85000
+    };
+
+    const data = {
+      brand: params.get("brand") || defaultData.brand,
+      product: params.get("product") || defaultData.product,
+      plastic: numberOrDefault(params.get("plastic"), defaultData.plastic),
+      carbon: numberOrDefault(params.get("carbon"), defaultData.carbon),
+      scans: numberOrDefault(params.get("scans"), defaultData.scans),
+      progress: clamp(numberOrDefault(params.get("progress"), defaultData.progress), 1, 100),
+      users: numberOrDefault(params.get("users"), defaultData.users),
+      globalPlastic: numberOrDefault(params.get("globalPlastic"), defaultData.globalPlastic),
+      globalCarbon: numberOrDefault(params.get("globalCarbon"), defaultData.globalCarbon),
+      globalTrees: numberOrDefault(params.get("globalTrees"), defaultData.globalTrees)
+    };
+
+    const plasticEl = document.getElementById("plasticValue");
+    const carbonEl = document.getElementById("carbonValue");
+    const scanEl = document.getElementById("scanValue");
+    const progressTextEls = [
+      document.getElementById("treeProgressText"),
+      document.getElementById("treeProgressNumber")
+    ];
+    const progressBar = document.getElementById("treeProgressBar");
+    const globalUsersEl = document.getElementById("globalUsers");
+    const globalPlasticEl = document.getElementById("globalPlastic");
+    const globalCarbonEl = document.getElementById("globalCarbon");
+    const globalTreesEl = document.getElementById("globalTrees");
+
+    document.querySelector(".brand-title").textContent = data.brand;
+    document.getElementById("heroMessage").textContent = `本次 ${data.product} 包材使用膜力青年的防水防油生物塑膠材料，讓一次消費也能變成一個可被看見的永續行動。`;
+    document.getElementById("headlineResult").textContent = `你已完成 ${data.scans} 次減塑參與`;
+    document.getElementById("subResult").textContent = `這次你選擇的 ${data.product} 包材，不只是使用後即丟棄的廢棄物，而是一個可以被追蹤、被量化的減碳行動。`;
+    document.getElementById("personalText").textContent = `今天你透過 ${data.product} 的包材選擇，減少了 ${data.plastic}g 塑膠使用與 ${data.carbon}g CO₂e 排放。這份行動雖然很小，但當每一個人都願意多做一步，改變就會開始累積。`;
+    document.getElementById("brandStory").textContent = `這不是一個單純的 ${data.product} 包裝材料，而是一個由食品品牌、消費者與膜力青年共同參與的 ESG 行動。你掃的這一次，會被轉換成可視化的減塑成果，並成為品牌永續故事的一部分。`;
+
+    animateValue(plasticEl, 0, data.plastic, 1000, (v) => formatNumber(v));
+    animateValue(carbonEl, 0, data.carbon, 1100, (v) => formatNumber(v));
+    animateValue(scanEl, 0, data.scans, 900, (v) => formatNumber(v));
+    animateValue(globalUsersEl, 0, data.users, 1500, (v) => formatNumber(v));
+    animateValue(globalPlasticEl, 0, data.globalPlastic, 1400, (v) => formatNumber(v));
+    animateValue(globalCarbonEl, 0, data.globalCarbon, 1600, (v) => formatNumber(v));
+    animateValue(globalTreesEl, 0, data.globalTrees, 1700, (v) => formatNumber(v));
+
+    setTimeout(() => {
+      progressBar.style.width = `${data.progress}%`;
+      progressTextEls.forEach(el => el.textContent = `${data.progress}%`);
+    }, 300);
+
+    const shareBtn = document.getElementById("shareBtn");
+    const replayBtn = document.getElementById("replayBtn");
+    const toast = document.getElementById("toast");
+
+    shareBtn.addEventListener("click", async () => {
+      const shareText = `我剛剛透過 ${data.product} 包材，完成一次減塑行動，減少 ${data.plastic}g 塑膠與 ${data.carbon}g CO₂e。`; 
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: `${data.brand}｜減塑成果`,
+            text: shareText,
+            url: window.location.href
+          });
+          showToast("已開啟分享視窗");
+        } catch (err) {
+          if (err && err.name !== "AbortError") {
+            fallbackCopy(shareText + " " + window.location.href);
+          }
+        }
+      } else {
+        fallbackCopy(shareText + " " + window.location.href);
+      }
+    });
+
+    replayBtn.addEventListener("click", () => {
+      restartAnimation();
+      showToast("已重新播放樹木成長動畫");
+    });
+
+    function restartAnimation() {
+      document.querySelectorAll(".leaf-group").forEach(el => {
+        el.style.animation = "none";
+        void el.offsetWidth;
+        const classes = Array.from(el.classList).filter(c => c.startsWith("delay"));
+        const delayMap = {
+          delay1: "0.25s, 0.5s",
+          delay2: "0.5s, 0.8s",
+          delay3: "0.75s, 1.1s"
+        };
+        const delayClass = classes[0] || "delay1";
+        el.style.animation = `leafPop 1.3s ease-out forwards, sway 4s ease-in-out ${delayMap[delayClass].split(", ")[1]} infinite`;
+        el.style.animationDelay = delayMap[delayClass];
+      });
+    }
+
+    function numberOrDefault(value, fallback) {
+      const n = Number(value);
+      return Number.isFinite(n) ? n : fallback;
+    }
+
+    function clamp(value, min, max) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function formatNumber(value) {
+      return new Intl.NumberFormat("zh-TW").format(Math.round(value));
+    }
+
+    function animateValue(element, start, end, duration, formatter) {
+      const startTime = performance.now();
+      function step(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const value = start + (end - start) * eased;
+        element.textContent = formatter ? formatter(value) : value.toFixed(0);
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    async function fallbackCopy(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("已複製分享內容到剪貼簿");
+      } catch (_) {
+        showToast("此裝置不支援分享，請手動複製網址");
+      }
+    }
+  </script>
+</body>
+</html>
